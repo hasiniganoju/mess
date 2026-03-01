@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Mood Comfort</title>
+    <style>
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            transition: background 0.8s ease;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            background: #fbc2eb;
+            background-size: cover;
+            background-position: center;
+        }
+
+        .card {
+            background: rgba(255, 255, 255, 0.9);
+            padding: 30px;
+            border-radius: 20px;
+            width: 350px;
+            text-align: center;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+        }
+
+        input {
+            width: 80%;
+            padding: 10px;
+            margin: 15px 0;
+            border-radius: 8px;
+            border: 1px solid #ccc;
+        }
+
+        button {
+            font-size: 28px;
+            margin: 5px;
+            padding: 10px;
+            border: none;
+            background: transparent;
+            cursor: pointer;
+            transition: transform 0.2s;
+        }
+
+        button:hover {
+            transform: scale(1.2);
+        }
+
+        .hidden {
+            display: none;
+        }
+
+        #messageText {
+            margin-top: 20px;
+            font-weight: bold;
+            line-height: 1.5;
+        }
+    </style>
+</head>
+<body>
+
+<div class="card">
+
+    <!-- PAGE 1 -->
+    <div id="page1">
+        <h2>Enter your name 💛</h2>
+        <input type="text" id="username" placeholder="Your name">
+        <br>
+        <button onclick="goToMood()">Next</button>
+    </div>
+
+    <!-- PAGE 2 -->
+    <div id="page2" class="hidden">
+        <h2 id="greeting"></h2>
+        <p>Tell me your mood...<br>Choose one emoji 💭</p>
+
+        <div>
+            <button onclick="showResult('happy')">😊</button>
+            <button onclick="showResult('sad')">😔</button>
+            <button onclick="showResult('angry')">😠</button>
+            <button onclick="showResult('anxious')">😰</button>
+            <button onclick="showResult('tired')">😴</button>
+        </div>
+
+        <div id="messageText"></div>
+    </div>
+
+</div>
+
+<script>
+
+let userName = "";
+
+function goToMood() {
+    userName = document.getElementById("username").value.trim();
+
+    if (userName === "") {
+        alert("Please enter your name 💛");
+        return;
+    }
+
+    document.getElementById("page1").classList.add("hidden");
+    document.getElementById("page2").classList.remove("hidden");
+
+    document.getElementById("greeting").innerHTML =
+        "Hey " + userName + " 💛<br>How are you?";
+}
+
+function showResult(mood) {
+
+    const messages = {
+        happy: "Your happiness is beautiful. Keep shining ✨",
+        sad: "It's okay to feel sad. You are stronger than this moment 💙",
+        angry: "Take a deep breath. Calm looks better on you 🌿",
+        anxious: "You are safe. One step at a time 🌸",
+        tired: "Rest is not weakness. You deserve softness 🌙"
+    };
+
+    const backgrounds = {
+        happy: "url('https://images.unsplash.com/photo-1500530855697-b586d89ba3ee')",
+        sad: "url('https://images.unsplash.com/photo-1495567720989-cebdbdd97913')",
+        angry: "url('https://images.unsplash.com/photo-1501594907352-04cda38ebc29')",
+        anxious: "url('https://images.unsplash.com/photo-1506744038136-46273834b3fb')",
+        tired: "url('https://images.unsplash.com/photo-1496307042754-b4aa456c4a2d')"
+    };
+
+    document.body.style.backgroundImage = backgrounds[mood];
+    document.getElementById("messageText").innerHTML =
+        "<br>" + messages[mood];
+}
+
+</script>
+
+</body>
+</html>
